@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b2118">
+  <meta name="description" content="Gallium Waffle Samsun — çikolata, meyve ve sıcacık kova waffle keyfi. Hemen rezervasyon yapın!">
+  <title>Gallium Waffle | Tatlı Bir Mola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --espresso:#3b2118;
+      --dark:#281710;
+      --cream:#fff8ed;
+      --sand:#f3e4cf;
+      --caramel:#c88a4c;
+      --gold:#edbd73;
+      --muted:#8c7766;
+      --success:#2e6f40;
+      --danger:#9e3124;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--espresso);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+
+    .topline{height:30px;background:#21130f;color:#f7dfbd;text-align:center;padding:8px;font-size:9px;letter-spacing:2.5px}
+    .topline span{color:var(--gold);padding:0 12px}
+
+    /* Header & Hamburger */
+    .header{height:82px;padding:0 8vw;display:flex;justify-content:space-between;align-items:center;background:rgba(255,248,237,.97);position:sticky;top:0;z-index:100;border-bottom:1px solid #ead9c3;backdrop-filter:blur(12px)}
+    .logo{display:flex;align-items:center;gap:11px;font-size:14px;letter-spacing:2px;font-weight:800;position:relative;z-index:102}
+    .logo-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--espresso);color:var(--gold);font:700 25px "Playfair Display";box-shadow:0 5px 14px #3b21182b}
+    .logo small{display:block;font-size:8px;letter-spacing:2px;color:#9c7c60;margin-top:4px}
+    .nav{display:flex;gap:26px;align-items:center;font-size:12px;font-weight:700}
+    .nav>a:not(.nav-button),.nav>button.nav-link-btn{color:#765b49;transition:color .2s;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+    .nav>a:hover,.nav>button.nav-link-btn:hover{color:#bd7d3e}
+    .nav-button{background:var(--espresso);color:#fff1dc;padding:11px 16px;border-radius:4px;transition:transform .2s,background .2s}
+    .nav-button:hover{background:#4f2e22;transform:translateY(-1px)}
+    .nav-button b{color:var(--gold);padding-left:8px}
+    .admin-trigger{background:#f3e4cf;color:var(--espresso);border:1px solid #d4b08c;padding:9px 14px;border-radius:30px;font:700 11px "DM Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+    .admin-trigger:hover{background:var(--espresso);color:var(--gold)}
+    .admin-count{background:var(--espresso);color:var(--gold);font-size:10px;padding:1px 6px;border-radius:10px}
+    .admin-trigger:hover .admin-count{background:var(--gold);color:var(--espresso)}
+
+    .hamburger{display:none;border:1px solid #dcc5aa;background:#fffaf3;width:44px;height:44px;border-radius:6px;font-size:22px;color:var(--espresso);cursor:pointer;align-items:center;justify-content:center;position:relative;z-index:102}
+    .hamburger:active{transform:scale(.95)}
+
+    /* Hero */
+    .hero{position:relative;min-height:670px;padding:80px 10vw 85px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;background:radial-gradient(ellipse at 82% 48%,#e8c99e 0%,#f2e1ca 34%,#fff8ed 73%);overflow:hidden}
+    .hero-bg-orb{position:absolute;width:580px;height:580px;border:1px solid #c58a4b33;border-radius:50%;right:-150px;top:30px;pointer-events:none}
+    .hero-copy,.hero-visual{position:relative;z-index:1}
+    .eyebrow{font-size:10px;letter-spacing:2.5px;font-weight:800;color:#b87940}
+    .eyebrow i{display:inline-block;width:25px;height:1px;background:currentColor;vertical-align:middle;margin-right:9px}
+    .eyebrow.dark{color:#a56d3b}
+    .eyebrow.light{color:#e2b675}
+    .hero h1,h2{font:700 clamp(46px,5.5vw,78px)/1 "Playfair Display",serif;letter-spacing:-1.5px;margin:22px 0}
+    .hero h1 em,h2 em{color:#b87940;font-weight:600}
+    .hero-copy>p{font-size:14px;line-height:1.85;color:#735e4c;max-width:420px}
+    .hero-buttons{display:flex;align-items:center;gap:20px;margin-top:30px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:16px;padding:15px 22px;font-size:12px;font-weight:800;letter-spacing:.4px;border:0;cursor:pointer;border-radius:4px;font-family:inherit}
+    .btn-gold{background:linear-gradient(120deg,#d49b5d,#f0c27e);color:#382116;box-shadow:0 9px 22px #a86e3430;transition:transform .25s,box-shadow .25s}
+    .btn-gold:hover{transform:translateY(-3px);box-shadow:0 13px 26px #a86e3444}
+    .btn-dark{background:var(--espresso);color:#fff1dc;box-shadow:0 9px 22px #3b211828;transition:transform .25s}
+    .btn-dark:hover{transform:translateY(-2px);background:#4f2e22}
+    .underlink{font-size:12px;font-weight:800;color:#644631;border-bottom:1px solid #d4b08c;padding-bottom:3px}
+    .underlink span{padding-left:6px;color:#bd8249}
+    .hero-proof{display:flex;align-items:center;gap:13px;margin-top:46px}
+    .spark{font-size:25px;color:#c58a4b}
+    .hero-proof b,.hero-proof small{display:block}
+    .hero-proof b{font-size:11px}
+    .hero-proof small{font-size:10px;color:#8c7766;margin-top:3px}
+    .hero-visual{max-width:480px;width:100%;margin:auto;position:relative}
+    .hero-photo{height:430px;position:relative;border-radius:48% 48% 10px 10px;overflow:hidden;background:radial-gradient(circle at 45% 35%,#f2c98a 0%,#a86434 55%,#3b2118 100%);box-shadow:18px 20px 0 #d8b78e,0 28px 55px #60351d25}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:2}
+    .photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(24,12,8,.72) 0%,rgba(24,12,8,.05) 45%,transparent 100%);z-index:3;pointer-events:none}
+    .photo-label{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 8px #000b;font-size:9px;letter-spacing:3px;font-weight:700;z-index:4}
+    .round-badge{position:absolute;right:-26px;top:30px;width:110px;height:110px;border-radius:50%;background:var(--espresso);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(9deg);box-shadow:0 10px 25px #38211638;border:2px solid #d49b5d55;z-index:5}
+    .round-badge span{font-size:8px;letter-spacing:1.4px;font-weight:700}
+    .round-badge b{font-size:18px;line-height:1.3;margin:2px 0}
+    .hero-caption{text-align:right;margin-top:28px;font-size:9px;letter-spacing:3px;color:#96795e;font-weight:700}
+    .hero-caption span{color:#c78a4b;padding:0 8px}
+    .scroll-cue{position:absolute;bottom:22px;left:10vw;font-size:8px;letter-spacing:2px;color:#9a826c;font-weight:700}
+    .scroll-cue span{color:#b77b43;padding-left:8px;font-size:14px}
+
+    /* Sections */
+    .section{padding:100px 10vw}
+    .story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8vw;background:#fffaf2}
+    .story-image{height:410px;position:relative;border-radius:8px;overflow:visible;background:linear-gradient(135deg,#6e3b23,#3b2118);box-shadow:16px 16px 0 #ead7bd}
+    .story-image-inner{width:100%;height:100%;border-radius:8px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;color:#fff8ed}
+    .story-image-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:1}
+    .story-image-inner .brand-mark{position:relative;z-index:2;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+    .brand-mark h3{font:700 44px/1 "Playfair Display",serif;color:var(--gold);margin:0;letter-spacing:4px}
+    .brand-mark p{font-size:12px;letter-spacing:5px;margin:8px 0 0;color:#fff8ed}
+    .image-sticker{position:absolute;bottom:22px;right:-24px;background:#e7b875;color:#492b1c;padding:16px 20px;font:700 14px/1.35 "Playfair Display";transform:rotate(-7deg);box-shadow:0 8px 18px #38211622;z-index:5;border-radius:4px}
+    .story-copy h2,.menu-top h2,.contact h2,.reserve-copy h2{font-size:clamp(38px,4.5vw,60px);margin:18px 0}
+    .story-copy>p{font-size:14px;line-height:1.85;color:#735e4c;max-width:440px}
+    .story-highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;max-width:440px}
+    .highlight-box{background:#f7ede0;padding:14px 16px;border-radius:6px;border-left:3px solid var(--caramel)}
+    .highlight-box b{display:block;font-size:15px;color:var(--espresso)}
+    .highlight-box small{font-size:11px;color:#806b58}
+    .brown{display:inline-block;margin-top:26px}
+
+    /* Menu */
+    .menu-section{background:#f1e2ce}
+    .menu-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px;gap:20px;flex-wrap:wrap}
+    .menu-top h2{margin-bottom:0}
+    .menu-top>p{font-size:13px;line-height:1.7;color:#735e4c;max-width:340px}
+    .menu-tabs{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap;position:relative;z-index:5}
+    .tab-btn{background:#fffaf3;border:1px solid #dcc5aa;color:var(--espresso);padding:11px 22px;border-radius:30px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+    .tab-btn.active,.tab-btn:hover{background:var(--espresso);color:var(--gold);border-color:var(--espresso)}
+    .menu-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .food-card{background:#fffaf3;padding:14px 14px 24px;border-radius:8px;box-shadow:0 12px 30px #68452a0e;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+    .food-card:hover{transform:translateY(-6px);box-shadow:0 20px 35px #68452a1e}
+    .food-image{height:220px;position:relative;overflow:hidden;border-radius:6px;background:linear-gradient(135deg,#d7a66e,#6a3822)}
+    .food-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+    .food-card:hover .food-image img{transform:scale(1.06)}
+    .food-number{position:absolute;top:12px;left:12px;background:#fff8ed;color:#75472b;padding:5px 9px;font-size:9px;font-weight:800;border-radius:4px;z-index:2;box-shadow:0 2px 8px #0003}
+    .food-badge{position:absolute;top:12px;right:12px;background:var(--espresso);color:var(--gold);padding:5px 9px;font-size:9px;font-weight:800;border-radius:4px;z-index:2}
+    .food-meta{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 0}
+    .food-meta>span:first-child{font-size:9px;letter-spacing:1.8px;color:#b27b46;font-weight:800}
+    .price{font-size:14px;font-weight:800;color:var(--espresso);background:#f3e4cf;padding:4px 10px;border-radius:20px}
+    .food-card h3{font:700 20px/1.25 "Playfair Display";margin:10px 4px 6px}
+    .food-card p{font-size:12px;line-height:1.65;color:#806b58;margin:0 4px}
+
+    /* Beverage strip */
+    .drinks-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:26px}
+    .drink-card{background:#fffaf3;padding:14px 20px 14px 14px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 8px 20px #68452a0c;border-left:4px solid var(--gold)}
+    .drink-left{display:flex;align-items:center;gap:14px}
+    .drink-thumb{width:68px;height:68px;border-radius:6px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,#e7b875,#8e5836)}
+    .drink-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .drink-card h4{font:700 20px "Playfair Display";margin:0 0 4px}
+    .drink-card p{font-size:12px;color:#806b58;margin:0}
+    .menu-foot{text-align:center;margin-top:32px;color:#8c7258;font-size:10px;letter-spacing:1.4px;font-weight:600}
+
+    /* Quote */
+    .quote{padding:52px 8vw;background:#3b2118;color:#f7e9d5;display:flex;align-items:center;justify-content:center;gap:30px}
+    .quote p{text-align:center;font:600 clamp(22px,2.8vw,34px)/1.3 "Playfair Display";margin:0}
+    .quote em{color:#e7b875}
+    .quote>span{color:#d6a05f;font-size:21px}
+
+    /* Reservation */
+    .reservation-section{background:#fffaf2;display:grid;grid-template-columns:1fr 1.15fr;gap:6vw;align-items:start}
+    .reserve-copy>p{font-size:14px;line-height:1.85;color:#735e4c;margin-bottom:26px}
+    .reserve-perks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+    .reserve-perks li{display:flex;align-items:center;gap:12px;font-size:13px;color:#5c4331;font-weight:600}
+    .reserve-perks li i{width:28px;height:28px;border-radius:50%;background:#f1e2ce;color:#a56d3b;display:grid;place-items:center;font-style:normal;font-size:13px;flex-shrink:0}
+    .owner-shortcut{margin-top:26px;padding:16px 18px;border-radius:8px;background:#f7ede0;border:1px dashed #c88a4c;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;transition:background .2s,border-color .2s}
+    .owner-shortcut:hover{background:#f0dfc8;border-color:var(--espresso)}
+    .owner-shortcut small{display:block;color:#735e4c;font-size:12px}
+    .owner-shortcut b{font-size:13px;color:var(--espresso)}
+    .reserve-card{background:#fff;padding:34px;border-radius:12px;box-shadow:0 20px 50px #3b211812;border:1px solid #ead9c3}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .form-group{display:flex;flex-direction:column;gap:6px}
+    .form-group.full{grid-column:1 / -1}
+    .form-group label{font-size:11px;font-weight:800;letter-spacing:.6px;color:#5c4331}
+    .form-group input,.form-group select,.form-group textarea{padding:12px 14px;border:1px solid #dcc5aa;border-radius:6px;background:#fffaf3;color:var(--espresso);font-family:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--caramel);box-shadow:0 0 0 3px #c88a4c22}
+    .form-group textarea{resize:vertical;min-height:76px}
+    .reserve-submit{width:100%;justify-content:center;margin-top:20px;padding:16px;font-size:13px}
+    .reserve-success{display:none;margin-top:20px;padding:18px;border-radius:8px;background:#eef7f0;border:1px solid #b8dec2;color:#1e4d2b;font-size:13px;line-height:1.6}
+    .reserve-success b{display:block;font-size:15px;margin-bottom:6px}
+
+    /* Admin Modal & Password Gate */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(24,12,8,.76);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal-backdrop.open{display:flex}
+    .modal-box{background:#fffaf3;width:100%;max-width:860px;max-height:90vh;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;border:1px solid #e2cbb0}
+    .modal-header{background:var(--espresso);color:#fff8ed;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+    .modal-header h3{margin:0;font:700 22px "Playfair Display",serif;color:var(--gold)}
+    .modal-header small{display:block;font-size:11px;color:#d6c0aa;margin-top:2px}
+    .modal-close{background:none;border:0;color:#fff8ed;font-size:28px;cursor:pointer;line-height:1;padding:0 6px}
+    .modal-body{padding:24px;overflow-y:auto}
+    .login-gate{max-width:360px;margin:20px auto;text-align:center}
+    .login-gate h4{margin:0 0 8px;font:700 22px "Playfair Display",serif;color:var(--espresso)}
+    .login-gate p{font-size:12px;color:#735e4c;margin:0 0 18px}
+    .login-gate input{width:100%;padding:12px 14px;border:1px solid #dcc5aa;border-radius:6px;background:#fff;font-size:14px;margin-bottom:12px;outline:none;font-family:inherit}
+    .login-gate input:focus{border-color:var(--caramel);box-shadow:0 0 0 3px #c88a4c22}
+    .login-error{color:var(--danger);font-size:12px;font-weight:700;margin-top:10px;display:none}
+    .admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+    .stat-card{background:#f3e4cf;padding:14px;border-radius:8px;text-align:center}
+    .stat-card b{display:block;font-size:24px;color:var(--espresso)}
+    .stat-card span{font-size:11px;color:#735e4c;font-weight:700}
+    .admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .admin-search{padding:9px 14px;border:1px solid #dcc5aa;border-radius:6px;font-family:inherit;font-size:13px;min-width:220px;background:#fff}
+    .btn-sm{padding:9px 14px;font-size:11px;border-radius:6px;border:0;font-weight:700;cursor:pointer;font-family:inherit}
+    .btn-danger-outline{background:none;border:1px solid var(--danger);color:var(--danger)}
+    .btn-danger-outline:hover{background:var(--danger);color:#fff}
+    .btn-ok{background:#2e6f40;color:#fff}
+    .btn-ok:hover{background:#235732}
+    .admin-table-wrap{overflow-x:auto;border:1px solid #e5d2ba;border-radius:8px;background:#fff}
+    table.admin-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+    table.admin-table th{background:#f7ede0;color:#5c4331;padding:11px 12px;font-weight:800;border-bottom:1px solid #e5d2ba;white-space:nowrap}
+    table.admin-table td{padding:11px 12px;border-bottom:1px solid #f2e6d6;vertical-align:top}
+    table.admin-table tr:last-child td{border-bottom:0}
+    .status-pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800}
+    .status-pending{background:#fff3d6;color:#916100}
+    .status-confirmed{background:#e4f5e9;color:#1e5c31}
+    .empty-state{text-align:center;padding:36px 20px;color:#8c7766;font-size:13px}
+
+    /* Contact */
+    .contact{background:radial-gradient(ellipse at 80% 20%,#69402c,#2c1912 70%);color:#fff4e5;display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+    .contact h2{margin:20px 0}
+    .contact h2 em{color:#e5b574}
+    .contact-main>p{font-size:13px;line-height:1.8;color:#cbb6a2;max-width:340px;margin-bottom:27px}
+    .contact-info{display:flex;flex-direction:column;justify-content:center;gap:28px}
+    .contact-info>div{padding-bottom:18px;border-bottom:1px solid #76533e}
+    .contact-info small{font-size:9px;letter-spacing:2px;color:#e2b675;font-weight:700}
+    .contact-info a,.contact-info p{display:block;margin:8px 0 0;font-size:14px;color:#fff1df}
+
+    footer{padding:26px 8vw;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#21130f;color:#bca38c;font-size:10px;flex-wrap:wrap}
+    .footer-logo{color:#fff0dc}
+    .footer-logo .logo-icon{background:#f0c27e;color:#3b2118}
+    footer>a:last-child{color:#e4b576;font-weight:700}
+
+    .reveal{animation:rise .8s both}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+    @media(max-width:960px){
+      .menu-cards{grid-template-columns:repeat(2,1fr)}
+      .reservation-section{grid-template-columns:1fr}
+    }
+    @media(max-width:860px){
+      .header{height:72px;padding:0 6vw}
+      .hamburger{display:flex}
+      .nav{display:none;position:fixed;top:72px;left:0;right:0;background:#fff8ed;padding:24px 7vw 30px;flex-direction:column;align-items:stretch;gap:16px;border-bottom:2px solid #d4b08c;box-shadow:0 18px 36px rgba(59,33,24,.18);z-index:99}
+      .nav.open{display:flex}
+      .nav>a,.nav>button{padding:6px 0;font-size:15px}
+      .nav-button{text-align:center;padding:13px 16px!important}
+      .admin-trigger{justify-content:center;padding:12px 16px!important}
+      .hero{grid-template-columns:1fr;padding:55px 7vw 70px;gap:42px}
+      .hero-photo{height:340px}
+      .round-badge{right:-8px;width:92px;height:92px}
+      .story{grid-template-columns:1fr;gap:48px}
+      .story-image{height:320px;margin-right:10px}
+      .image-sticker{right:-10px}
+      .section{padding:72px 7vw}
+      .menu-cards{grid-template-columns:1fr}
+      .drinks-grid{grid-template-columns:1fr}
+      .form-grid{grid-template-columns:1fr}
+      .reserve-card{padding:22px}
+      .quote{padding:38px 6vw;gap:14px}
+      .contact{grid-template-columns:1fr;gap:44px}
+      .admin-stats{grid-template-columns:1fr}
+      footer{padding:24px 7vw}
+      .scroll-cue{left:7vw}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">SAMSUN’DA TATLI BİR MOLA <span>✦</span> GALLIUM WAFFLE</div>
+  <header class="header">
+    <a class="logo" href="#home"><span class="logo-icon">G</span><span>GALLIUM<small>WAFFLE HOUSE · SAMSUN</small></span></a>
+    <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="#home">Ana Sayfa</a>
+      <a href="#story">Hikâyemiz</a>
+      <a href="#menu">Menümüz</a>
+      <a href="#reservation">Rezervasyon</a>
+      <button type="button" class="admin-trigger" id="openAdminBtn">İşletme Paneli <span class="admin-count" id="navResCount">0</span></button>
+      <a class="nav-button" href="#contact">Bize Ulaşın <b>↗</b></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-bg-orb"></div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><i></i> TATLI KEYFİN YENİ ADRESİ</div>
+        <h1>Mutluluğun<br>en <em>tatlı</em> hali.</h1>
+        <p>Bol çikolata, taptaze meyveler ve sıcacık kova waffle… Günün en güzel molası Gallium Waffle’da.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-gold" href="#menu">Menüyü keşfet <span>↗</span></a>
+          <a class="btn btn-dark" href="#reservation">Masa Ayırt <span>✦</span></a>
+        </div>
+        <div class="hero-proof">
+          <span class="spark">✦</span>
+          <div>
+            <b>Tüm Kova Waffle çeşitleri sadece 219,99 ₺</b>
+            <small>Sıcacık, taze meyveli ve bol soslu lezzetler.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=1000&q=85" alt="Çikolata ve meyvelerle taze waffle" referrerpolicy="no-referrer" loading="eager">
+          <div class="photo-overlay"></div>
+          <div class="photo-label">A LITTLE BITE OF HAPPINESS</div>
+        </div>
+        <div class="round-badge"><span>KOVA WAFFLE</span><b>219,99₺</b><span>TAZE LEZZET</span></div>
+        <div class="hero-caption">GALLIUM WAFFLE <span>·</span> SAMSUN</div>
+      </div>
+      <a class="scroll-cue" href="#story">AŞAĞI KAYDIR <span>↓</span></a>
+    </section>
+
+    <!-- STORY -->
+    <section class="story section" id="story">
+      <div class="story-image">
+        <div class="story-image-inner">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1000&q=85" alt="Çikolatalı tatlı sunumu" referrerpolicy="no-referrer" loading="lazy">
+          <div class="brand-mark">
+            <h3>GALLIUM</h3>
+            <p>— WAFFLE —</p>
+            <div style="margin-top:22px;font-size:11px;letter-spacing:2px;color:#edbd73;border:1px solid #edbd7388;padding:7px 18px;border-radius:30px;display:inline-block;background:rgba(33,19,15,.55)">SAMSUN</div>
+          </div>
+        </div>
+        <span class="image-sticker">SWEET<br>TIME ✦</span>
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow dark"><i></i> BİZİ TANIYIN</div>
+        <h2>Her lokmada<br>biraz <em>mutluluk.</em></h2>
+        <p>Günün temposuna küçük, tatlı bir ara ver. Özel reçeteli sıcacık waffle hamurumuz, bol çikolata soslarımız ve taptaze meyvelerimizle hazırlanan kova waffle çeşitlerimizi keşfet.</p>
+        <div class="story-highlights">
+          <div class="highlight-box"><b>7 Özel Çeşit</b><small>Her damak tadına uygun Kova Waffle</small></div>
+          <div class="highlight-box"><b>219,99 ₺</b><small>Tüm waffle çeşitlerinde sabit fiyat</small></div>
+        </div>
+        <a class="underlink brown" href="#menu">Menüyü incele <span>→</span></a>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu-section section" id="menu">
+      <div class="menu-top">
+        <div>
+          <div class="eyebrow dark"><i></i> GALLIUM MENÜ</div>
+          <h2>Favorin hangisi<br><em>olacak?</em></h2>
+        </div>
+        <p>Gerçek menümüzden taptaze lezzetler.<br>Tüm Kova Waffle çeşitleri <strong>219,99 ₺</strong>.</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="Menü kategorileri">
+        <button type="button" class="tab-btn active" data-filter="all">Tümü (9)</button>
+        <button type="button" class="tab-btn" data-filter="waffle">Kova Waffle (7)</button>
+        <button type="button" class="tab-btn" data-filter="drink">İçecekler (2)</button>
+      </div>
+
+      <div class="menu-cards" id="waffleGrid">
+        <!-- 01 -->
+        <article class="food-card">
+          <div class="food-image">
+            <span class="food-number">01</span>
+            <span class="food-badge">YENİ</span>
+            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=85" alt="Gallium Bubble Gum Kova Waffle" referrerpolicy="no-referrer" loading="lazy">
+          </div>
+          <div class="food-meta"><span>KOVA WAFFLE</span><span class="price">219,99 ₺</span></div>
+          <h3>Gallium Bubble Gum Kova Waffle</h3>
+          <p>Eğlenceli ve renkli bubble gum sosu, sıcacık waffle parçaları ve tatlı süslemeleriyle.</p>
+        </article>
+
+        <!-- 02 -->
+        <article class="food-card">
+          <div class="food-image">
+            <span class="food-number">02</span>
+            <span class="food-badge">POPÜLER</span>
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=85" alt="Gallium Dubai Kova Waffle" referrerpolicy="no-referrer" loading="lazy">
+          </div>
+          <div class="food-meta"><span>KOVA WAFFLE</span><span class="price">219,99 ₺</span></div>
+          <h3>Gallium Dubai Kova Waffle</h3>
+          <p>Çıtır kadayıf, yoğun fıstık kreması ve bol çikolatanın kova waffle ile efsane buluşması.</p>
+        </article>
+
+        <!-- 03 -->
+        <article class="food-card">
+          <div class="food-image">
+            <span class="food-number">03</span>
+            <span class="food-badge">ŞEFİN SEÇİMİ</span>
+            <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=85" alt="Gallium Special Kova Waffle" referrerpolicy="no-referrer" loading="lazy">
+          </div>
+          <div class="food-meta"><span>KOVA WAFFLE</span><span class="price">219,99 ₺</span></div>
+          <h3>Gallium Special Kova Waffle</h3>
+          <p>Özel Gallium sosları, mevsim meyveleri ve bol çikolata parçacıklarıyla imza lezzetimiz.</p>
+        </article>
+
+        <!-- 04 -->
+        <article class="food-card">
+          <div class="food-image">
+            <span class="food-number">04</span>
+            <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=85" alt="Gallium Lotus Kova Waffle" referrerpolicy="no-referrer" loading="lazy">
+          </div>
+          <div class="food-meta"><span>KOVA WAFFLE</span><span class="price">219,99 ₺</span></div>
+          <h3>Gallium Lotus Kova Waffle</h3>
+          <p>Karamelize Lotus bisküvisi, Lotus kreması ve sıcacık waffle parçalarıyla enfes uyum.</p>
+        </article>
+
+        <!-- 05 -->
+        <article class="food-card">
+          <div class="food-image">
+            <span class="food-number">05</span>
+            <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=85" alt="Gallium Klasik Kova Waffle" referrerpolicy="no-referrer" loading="lazy">
+          </div>
+          <div class="food-meta"><span>KOVA WAFFLE</span><span class="price">219,99 ₺</span></div>
+          <h3>Gallium Klasik Kova Waffle</h3>
+          <p>Vazgeçilmez sütlü çikolata, muz, çilek ve taze waffle parçalarının en sevilen hali.</p>
+        </article>
+
+        <!-- 06 -->
+        <article class="food-card">
+          <div class="food-image">
+            <span class="food-number">06</span>
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=85" alt="Gallium Orman Meyveli Kova Waffle" referrerpolicy="no-referrer" loading="lazy">
+          </div>
+          <div class="food-meta"><span>KOVA WAFFLE</span><span class="price">219,99 ₺</span></div>
+          <h3>Gallium Orman Meyveli Kova Waffle</h3>
+          <p>Ferahlatan orman meyveleri ve çikolatanın tatlı ekşi dengesiyle hafif bir keyif.</p>
+        </article>
+
+        <!-- 07 -->
+        <article class="food-card">
+          <div class="food-image">
+            <span class="food-number">07</span>
+            <img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=800&q=85" alt="Gallium Çilekli Kova Waffle" referrerpolicy="no-referrer" loading="lazy">
+          </div>
+          <div class="food-meta"><span>KOVA WAFFLE</span><span class="price">219,99 ₺</span></div>
+          <h3>Gallium Çilekli Kova Waffle</h3>
+          <p>Taptaze çilek dilimleri ve bol erimiş çikolata eşliğinde klasik çilek şöleni.</p>
+        </article>
+      </div>
+
+      <div class="drinks-grid" id="drinksGrid">
+        <div class="drink-card">
+          <div class="drink-left">
+            <div class="drink-thumb"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=300&q=85" alt="Taze demlenmiş çay" referrerpolicy="no-referrer" loading="lazy"></div>
+            <div>
+              <h4>Çay</h4>
+              <p>Waffle keyfinize eşlik edecek taze demlenmiş sıcak çay.</p>
+            </div>
+          </div>
+          <span class="price">30 ₺</span>
+        </div>
+        <div class="drink-card">
+          <div class="drink-left">
+            <div class="drink-thumb"><img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=300&q=85" alt="Soğuk limonata" referrerpolicy="no-referrer" loading="lazy"></div>
+            <div>
+              <h4>Limonata</h4>
+              <p>Ferahlatıcı, soğuk ve tam kıvamında limonata.</p>
+            </div>
+          </div>
+          <span class="price">50 ₺</span>
+        </div>
+      </div>
+
+      <div class="menu-foot">GALLIUM WAFFLE SAMSUN · GÜNCEL MENÜ VE FİYAT LİSTESİ</div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote">
+      <span>✦</span>
+      <p>Hayat kısa. Waffle’ını<br><em>biraz daha çikolatalı</em> seç.</p>
+      <span>✦</span>
+    </section>
+
+    <!-- RESERVATION -->
+    <section class="reservation-section section" id="reservation">
+      <div class="reserve-copy">
+        <div class="eyebrow dark"><i></i> MASA REZERVASYONU</div>
+        <h2>Yerini<br><em>hemen</em> ayırt.</h2>
+        <p>Arkadaşlarınla ya da sevdiklerinle tatlı bir mola planlıyorsan, bilgilerini girerek masanı saniyeler içinde rezerve edebilirsin.</p>
+        <ul class="reserve-perks">
+          <li><i>✓</i> Anında rezervasyon kodu oluşturma</li>
+          <li><i>✓</i> Kişi sayısına göre masa hazırlığı</li>
+          <li><i>✓</i> Özel not ve kutlama talebi ekleme</li>
+        </ul>
+
+        <div class="owner-shortcut" id="ownerShortcutBox" role="button" tabindex="0">
+          <div>
+            <b>İşletme sahibi misiniz?</b>
+            <small>Tüm gelen rezervasyonları buradan görüntüleyip yönetebilirsiniz.</small>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm" id="openAdminBtn2">Paneli Aç</button>
+        </div>
+      </div>
+
+      <div class="reserve-card">
+        <form id="reservationForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="resName">Ad Soyad *</label>
+              <input id="resName" type="text" placeholder="Örn: Ahmet Yılmaz" required>
+            </div>
+            <div class="form-group">
+              <label for="resPhone">Telefon *</label>
+              <input id="resPhone" type="tel" placeholder="05XX XXX XX XX" required>
+            </div>
+            <div class="form-group">
+              <label for="resDate">Tarih *</label>
+              <input id="resDate" type="date" required>
+            </div>
+            <div class="form-group">
+              <label for="resTime">Saat *</label>
+              <select id="resTime" required>
+                <option value="">Saat seçin</option>
+                <option value="12:00">12:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+                <option value="18:00">18:00</option>
+                <option value="19:00">19:00</option>
+                <option value="20:00">20:00</option>
+                <option value="21:00">21:00</option>
+                <option value="22:00">22:00</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="resGuests">Kişi Sayısı *</label>
+              <select id="resGuests" required>
+                <option value="1">1 Kişi</option>
+                <option value="2" selected>2 Kişi</option>
+                <option value="3">3 Kişi</option>
+                <option value="4">4 Kişi</option>
+                <option value="5">5 Kişi</option>
+                <option value="6+">6+ Kişi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="resTable">Tercih</label>
+              <select id="resTable">
+                <option value="İç Mekan">İç Mekan</option>
+                <option value="Pencere Kenarı">Pencere Kenarı</option>
+                <option value="Fark Etmez">Fark Etmez</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="resNote">Özel Not (İsteğe Bağlı)</label>
+              <textarea id="resNote" placeholder="Doğum günü sürprizi, ekstra istek vb."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold reserve-submit">Rezervasyonu Tamamla <span>↗</span></button>
+        </form>
+
+        <div class="reserve-success" id="reserveSuccess" role="status">
+          <b>✓ Rezervasyonunuz alındı!</b>
+          <span id="successDetails"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+      <div class="contact-main">
+        <div class="eyebrow light"><i></i> BİZİ BUL</div>
+        <h2>Tatlı bir<br><em>merhaba</em> de.</h2>
+        <p>Güncel lezzetler ve duyurular için Instagram’da bize katıl.</p>
+        <a class="btn btn-gold" href="https://www.instagram.com/galliumwafflesamsun/" target="_blank" rel="noopener">Instagram’a git <span>↗</span></a>
+      </div>
+      <div class="contact-info">
+        <div><small>SOSYAL MEDYA</small><a href="https://www.instagram.com/galliumwafflesamsun/" target="_blank" rel="noopener">@galliumwafflesamsun ↗</a></div>
+        <div><small>ADRES</small><p>Samsun — İşletme tarafından güncellenecek</p></div>
+        <div><small>ÇALIŞMA SAATLERİ</small><p>Her gün 12:00 – 23:00 (Onay sonrası güncellenecek)</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo footer-logo" href="#home"><span class="logo-icon">G</span><span>GALLIUM<small>WAFFLE HOUSE · SAMSUN</small></span></a>
+    <span>© <span id="year"></span> Gallium Waffle</span>
+    <a href="#home">Yukarı dön ↑</a>
+  </footer>
+
+  <!-- İŞLETME SAHİBİ REZERVASYON PANELİ (MODAL) -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="adminTitle">İşletme Rezervasyon Paneli</h3>
+          <small>Gelen tüm masa rezervasyonlarını onaylayabilir, arayabilir veya silebilirsiniz.</small>
+        </div>
+        <button type="button" class="modal-close" id="closeAdminBtn" aria-label="Paneli kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Şifre Giriş Ekranı -->
+        <div class="login-gate" id="adminLoginGate">
+          <h4>Yetkili Girişi</h4>
+          <p>Rezervasyon panelini görüntülemek için işletme şifresini girin.</p>
+          <form id="adminLoginForm">
+            <input type="password" id="adminPasswordInput" placeholder="Şifrenizi girin" autocomplete="off" required>
+            <button type="submit" class="btn btn-dark" style="width:100%;justify-content:center">Giriş Yap</button>
+          </form>
+          <div class="login-error" id="adminLoginError">Hatalı şifre! Lütfen tekrar deneyin.</div>
+        </div>
+
+        <!-- Panel İçeriği (Giriş sonrası açılır) -->
+        <div id="adminPanelContent" style="display:none">
+          <div class="admin-stats">
+            <div class="stat-card"><b id="statTotal">0</b><span>Toplam Kayıt</span></div>
+            <div class="stat-card"><b id="statConfirmed">0</b><span>Onaylanan</span></div>
+            <div class="stat-card"><b id="statPending">0</b><span>Bekleyen</span></div>
+          </div>
+
+          <div class="admin-toolbar">
+            <input type="text" class="admin-search" id="adminSearch" placeholder="İsim, telefon veya kod ara...">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn-sm btn-gold" id="exportCsvBtn">CSV İndir</button>
+              <button type="button" class="btn-sm btn-danger-outline" id="clearAllBtn">Tümünü Temizle</button>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Müşteri</th>
+                  <th>Tarih / Saat</th>
+                  <th>Kişi & Masa</th>
+                  <th>Not</th>
+                  <th>Durum</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="adminEmpty">Henüz kayıtlı rezervasyon bulunmuyor.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // 1) Sağ üst köşe hamburger menü
+      var hamburgerBtn = document.getElementById("hamburgerBtn");
+      var mainNav = document.getElementById("mainNav");
+
+      if (hamburgerBtn && mainNav) {
+        hamburgerBtn.addEventListener("click", function(e) {
+          e.stopPropagation();
+          var isOpen = mainNav.classList.toggle("open");
+          hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+          hamburgerBtn.textContent = isOpen ? "×" : "☰";
+        });
+
+        mainNav.querySelectorAll("a, button").forEach(function(item) {
+          item.addEventListener("click", function() {
+            mainNav.classList.remove("open");
+            hamburgerBtn.setAttribute("aria-expanded", "false");
+            hamburgerBtn.textContent = "☰";
+          });
+        });
+
+        document.addEventListener("click", function(e) {
+          if (mainNav.classList.contains("open") && !mainNav.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+            mainNav.classList.remove("open");
+            hamburgerBtn.setAttribute("aria-expanded", "false");
+            hamburgerBtn.textContent = "☰";
+          }
+        });
+      }
+
+      // Yıl
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2) Menü Kategori Filtreleme
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var waffleGrid = document.getElementById("waffleGrid");
+      var drinksGrid = document.getElementById("drinksGrid");
+
+      tabBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          tabBtns.forEach(function(b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var filter = btn.getAttribute("data-filter");
+
+          if (filter === "all") {
+            waffleGrid.style.display = "grid";
+            drinksGrid.style.display = "grid";
+          } else if (filter === "waffle") {
+            waffleGrid.style.display = "grid";
+            drinksGrid.style.display = "none";
+          } else if (filter === "drink") {
+            waffleGrid.style.display = "none";
+            drinksGrid.style.display = "grid";
+          }
+        });
+      });
+
+      // 3) Rezervasyon Sistemi & Şifreli İşletme Paneli
+      var STORAGE_KEY = "gallium_reservations_v4";
+      var ADMIN_PASS = "admingallium";
+      var isAdminUnlocked = false;
+
+      var dateInput = document.getElementById("resDate");
+      var today = new Date().toISOString().split("T")[0];
+      if (dateInput) {
+        dateInput.min = today;
+        dateInput.value = today;
+      }
+
+      var form = document.getElementById("reservationForm");
+      var successBox = document.getElementById("reserveSuccess");
+      var successDetails = document.getElementById("successDetails");
+
+      var adminModal = document.getElementById("adminModal");
+      var adminLoginGate = document.getElementById("adminLoginGate");
+      var adminPanelContent = document.getElementById("adminPanelContent");
+      var adminLoginForm = document.getElementById("adminLoginForm");
+      var adminPasswordInput = document.getElementById("adminPasswordInput");
+      var adminLoginError = document.getElementById("adminLoginError");
+
+      var openAdminBtn = document.getElementById("openAdminBtn");
+      var openAdminBtn2 = document.getElementById("openAdminBtn2");
+      var ownerShortcutBox = document.getElementById("ownerShortcutBox");
+      var closeAdminBtn = document.getElementById("closeAdminBtn");
+      var adminSearch = document.getElementById("adminSearch");
+      var adminTableBody = document.getElementById("adminTableBody");
+      var adminEmpty = document.getElementById("adminEmpty");
+      var navResCount = document.getElementById("navResCount");
+      var statTotal = document.getElementById("statTotal");
+      var statConfirmed = document.getElementById("statConfirmed");
+      var statPending = document.getElementById("statPending");
+      var exportCsvBtn = document.getElementById("exportCsvBtn");
+      var clearAllBtn = document.getElementById("clearAllBtn");
+
+      function getReservations() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveReservations(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {}
+      }
+
+      function updateCounters(list) {
+        var total = list.length;
+        var confirmed = list.filter(function(r) { return r.status === "Onaylandı"; }).length;
+        var pending = total - confirmed;
+        if (navResCount) navResCount.textContent = String(total);
+        if (statTotal) statTotal.textContent = String(total);
+        if (statConfirmed) statConfirmed.textContent = String(confirmed);
+        if (statPending) statPending.textContent = String(pending);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderAdminTable() {
+        var list = getReservations();
+        updateCounters(list);
+
+        var q = (adminSearch && adminSearch.value ? adminSearch.value : "").trim().toLowerCase();
+        var filtered = list.filter(function(r) {
+          if (!q) return true;
+          return (
+            (r.name || "").toLowerCase().indexOf(q) !== -1 ||
+            (r.phone || "").toLowerCase().indexOf(q) !== -1 ||
+            (r.code || "").toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        if (!filtered.length) {
+          adminTableBody.innerHTML = "";
+          adminEmpty.style.display = "block";
+          return;
+        }
+        adminEmpty.style.display = "none";
+
+        adminTableBody.innerHTML = filtered.map(function(r) {
+          var statusClass = r.status === "Onaylandı" ? "status-confirmed" : "status-pending";
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(r.code) + '</strong></td>' +
+            '<td><strong>' + escapeHtml(r.name) + '</strong><br><span style="color:#7d6652">' + escapeHtml(r.phone) + '</span></td>' +
+            '<td>' + escapeHtml(r.date) + '<br><strong>' + escapeHtml(r.time) + '</strong></td>' +
+            '<td>' + escapeHtml(r.guests) + ' Kişi<br><span style="color:#7d6652">' + escapeHtml(r.table) + '</span></td>' +
+            '<td>' + (r.note ? escapeHtml(r.note) : '<span style="color:#b09c8a">—</span>') + '</td>' +
+            '<td><span class="status-pill ' + statusClass + '">' + escapeHtml(r.status) + '</span></td>' +
+            '<td style="white-space:nowrap">' +
+              (r.status !== "Onaylandı" ? '<button type="button" class="btn-sm btn-ok" data-action="confirm" data-code="' + escapeHtml(r.code) + '" style="margin-right:4px">Onayla</button>' : '') +
+              '<button type="button" class="btn-sm btn-danger-outline" data-action="delete" data-code="' + escapeHtml(r.code) + '">Sil</button>' +
+            '</td>' +
+          '</tr>';
+        }).join("");
+      }
+
+      adminTableBody.addEventListener("click", function(e) {
+        var btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        var action = btn.getAttribute("data-action");
+        var code = btn.getAttribute("data-code");
+        var list = getReservations();
+
+        if (action === "confirm") {
+          list = list.map(function(r) {
+            if (r.code === code) r.status = "Onaylandı";
+            return r;
+          });
+        } else if (action === "delete") {
+          list = list.filter(function(r) { return r.code !== code; });
+        }
+        saveReservations(list);
+        renderAdminTable();
+      });
+
+      function openAdmin() {
+        adminLoginError.style.display = "none";
+        if (isAdminUnlocked) {
+          adminLoginGate.style.display = "none";
+          adminPanelContent.style.display = "block";
+          renderAdminTable();
+        } else {
+          adminLoginGate.style.display = "block";
+          adminPanelContent.style.display = "none";
+          if (adminPasswordInput) adminPasswordInput.value = "";
+        }
+        adminModal.classList.add("open");
+        if (!isAdminUnlocked && adminPasswordInput) {
+          setTimeout(function() { adminPasswordInput.focus(); }, 100);
+        }
+      }
+
+      function closeAdmin() {
+        adminModal.classList.remove("open");
+      }
+
+      if (adminLoginForm) {
+        adminLoginForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          var entered = (adminPasswordInput.value || "").trim();
+          if (entered === ADMIN_PASS) {
+            isAdminUnlocked = true;
+            adminLoginError.style.display = "none";
+            adminLoginGate.style.display = "none";
+            adminPanelContent.style.display = "block";
+            renderAdminTable();
+          } else {
+            adminLoginError.style.display = "block";
+            adminPasswordInput.select();
+          }
+        });
+      }
+
+      if (openAdminBtn) openAdminBtn.addEventListener("click", openAdmin);
+      if (openAdminBtn2) {
+        openAdminBtn2.addEventListener("click", function(e) {
+          e.stopPropagation();
+          openAdmin();
+        });
+      }
+      if (ownerShortcutBox) {
+        ownerShortcutBox.addEventListener("click", openAdmin);
+        ownerShortcutBox.addEventListener("keydown", function(e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openAdmin();
+          }
+        });
+      }
+      if (closeAdminBtn) closeAdminBtn.addEventListener("click", closeAdmin);
+      if (adminModal) {
+        adminModal.addEventListener("click", function(e) {
+          if (e.target === adminModal) closeAdmin();
+        });
+      }
+      if (adminSearch) adminSearch.addEventListener("input", renderAdminTable);
+
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener("click", function() {
+          if (!getReservations().length) return;
+          if (confirm("Tüm rezervasyon kayıtlarını silmek istediğinize emin misiniz?")) {
+            saveReservations([]);
+            renderAdminTable();
+          }
+        });
+      }
+
+      if (exportCsvBtn) {
+        exportCsvBtn.addEventListener("click", function() {
+          var list = getReservations();
+          if (!list.length) {
+            alert("İndirilecek rezervasyon bulunmuyor.");
+            return;
+          }
+          var headers = ["Kod", "Ad Soyad", "Telefon", "Tarih", "Saat", "Kişi", "Masa", "Durum", "Not"];
+          var rows = list.map(function(r) {
+            return [r.code, r.name, r.phone, r.date, r.time, r.guests, r.table, r.status, r.note || ""].map(function(val) {
+              return '"' + String(val).replace(/"/g, '""') + '"';
+            }).join(",");
+          });
+          var csv = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+          var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "gallium-rezervasyonlar.csv";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      if (form) {
+        form.addEventListener("submit", function(e) {
+          e.preventDefault();
+          var code = "GL-" + Math.floor(1000 + Math.random() * 9000);
+          var entry = {
+            code: code,
+            name: document.getElementById("resName").value.trim(),
+            phone: document.getElementById("resPhone").value.trim(),
+            date: document.getElementById("resDate").value,
+            time: document.getElementById("resTime").value,
+            guests: document.getElementById("resGuests").value,
+            table: document.getElementById("resTable").value,
+            note: document.getElementById("resNote").value.trim(),
+            status: "Bekliyor"
+          };
+
+          var list = getReservations();
+          list.unshift(entry);
+          saveReservations(list);
+          updateCounters(list);
+
+          successDetails.innerHTML = "Rezervasyon Kodunuz: <strong>" + escapeHtml(entry.code) + "</strong><br>" +
+            escapeHtml(entry.name) + " adına " + escapeHtml(entry.date) + " tarihinde saat " + escapeHtml(entry.time) +
+            " için " + escapeHtml(entry.guests) + " kişilik (" + escapeHtml(entry.table) + ") talebiniz işletmeye iletildi.";
+          successBox.style.display = "block";
+          form.reset();
+          if (dateInput) dateInput.value = today;
+        });
+      }
+
+      updateCounters(getReservations());
+    })();
+  </script>
+</body>
+</html>
